@@ -1,0 +1,89 @@
+{% extends 'mahasiswa/base.html' %} 
+{% block content %}
+<h2 style="text-align:center; margin-top:20px; color:#2b6cb0;">Edit Mahasiswa</h2>
+
+{% if error %}
+<p style="color:red; font-weight:bold; text-align:center;">{{ error }}</p>
+{% endif %}
+
+<form method="post" style="
+    max-width:500px; 
+    margin:30px auto; 
+    background:#fff; 
+    padding:25px 30px; 
+    border-radius:10px; 
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+">
+  {% csrf_token %}
+  
+  <label style="font-weight:bold; margin-top:10px;">NIM:</label>
+  <input type="text" name="nim" value="{{ mhs.nim }}" style="
+      width:100%; 
+      padding:10px; 
+      margin-bottom:15px; 
+      border-radius:5px; 
+      border:1px solid #ccc;
+      font-size:14px;
+  ">
+
+  <label style="font-weight:bold;">Nama:</label>
+  <input type="text" name="nama" value="{{ mhs.nama }}" style="
+      width:100%; 
+      padding:10px; 
+      margin-bottom:15px; 
+      border-radius:5px; 
+      border:1px solid #ccc;
+      font-size:14px;
+  ">
+
+  <label style="font-weight:bold;">Program Studi:</label>
+  <input type="text" name="programstudi" value="{{ mhs.programstudi }}" style="
+      width:100%; 
+      padding:10px; 
+      margin-bottom:15px; 
+      border-radius:5px; 
+      border:1px solid #ccc;
+      font-size:14px;
+  ">
+
+  <label style="font-weight:bold;">Angkatan:</label>
+  <input type="number" name="angkatan" value="{{ mhs.angkatan }}" style="
+      width:100%; 
+      padding:10px; 
+      margin-bottom:20px; 
+      border-radius:5px; 
+      border:1px solid #ccc;
+      font-size:14px;
+  ">
+
+  <div style="text-align:center;">
+    <button type="submit" style="
+        background-color:#4CAF50; 
+        color:white; 
+        padding:12px 25px; 
+        border:none; 
+        border-radius:6px; 
+        cursor:pointer; 
+        font-size:15px; 
+        margin-right:10px;
+        transition:0.3s;
+    " onmouseover="this.style.backgroundColor='#45a049'" onmouseout="this.style.backgroundColor='#4CAF50'">
+      Update
+    </button>
+
+    <a href="{% url 'daftar_mahasiswa' %}" style="
+        display:inline-block; 
+        background-color:#555; 
+        color:white; 
+        padding:12px 25px; 
+        text-decoration:none; 
+        border-radius:6px; 
+        font-size:15px;
+        transition:0.3s;
+    " onmouseover="this.style.backgroundColor='#333'" onmouseout="this.style.backgroundColor='#555'">
+      Kembali
+    </a>
+  </div>
+
+</form>
+{% endblock %}

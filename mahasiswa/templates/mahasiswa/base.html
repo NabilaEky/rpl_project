@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}RPL Django{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'mahasiswa/css/style.css' %}">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f8fafc;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: white;
+      padding: 18px 40px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.5px;
+    }
+
+    nav {
+      background-color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 60px; /* Lebih lebar biar longgar */
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-left {
+      display: flex;
+      gap: 30px; /* jarak antar link */
+      align-items: center;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1e3a8a;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: all 0.25s ease;
+    }
+
+    nav a:hover {
+      background-color: #eff6ff;
+      color: #2563eb;
+    }
+
+    nav a.active {
+      background-color: #2563eb;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(37,99,235,0.3);
+    }
+
+    .logout-btn {
+      background-color: #ef4444;
+      color: white !important;
+      border-radius: 6px;
+      padding: 8px 14px;
+    }
+
+    .logout-btn:hover {
+      background-color: #dc2626;
+    }
+
+    main {
+      padding: 30px;
+      min-height: 80vh;
+    }
+
+    footer {
+      background-color: #1e3a8a;
+      text-align: center;
+      padding: 12px 0;
+      font-size: 14px;
+      margin-top: 40px;
+    }
+
+    footer p {
+       margin: 0;
+       color: white !important;
+      }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Praktikum RPL - Django</h1>
+  </header>
+
+  <nav>
+    <div class="nav-left">
+      <a href="{% url 'index' %}" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+      <a href="{% url 'daftar_mahasiswa' %}" class="{% if '/daftar' in request.path %}active{% endif %}">Daftar Mahasiswa</a>
+    </div>
+
+    <div class="nav-right">
+      {% if user.is_authenticated %}
+        <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+      {% else %}
+        <a href="{% url 'login' %}" class="{% if '/login' in request.path %}active{% endif %}">Login</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <main>
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <footer>
+    <p>&copy; 2025 - Praktikum</p>
+  </footer>
+
+  <script src="{% static 'mahasiswa/js/main.js' %}"></script>
+</body>
+</html>

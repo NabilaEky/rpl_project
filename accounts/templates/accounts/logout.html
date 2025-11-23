@@ -1,0 +1,92 @@
+{% extends 'mahasiswa/base.html' %}
+
+{% block title %}Logout - RPL Django{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card logout">
+    <h2>Konfirmasi Logout</h2>
+    <p>Apakah Anda yakin ingin keluar dari akun ini?</p>
+
+    <form method="POST">
+      {% csrf_token %}
+      <div class="btn-group">
+        <button type="submit" class="confirm">Ya, Logout</button>
+        <a href="{% url 'index' %}" class="cancel">Batal</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  .auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 85vh;
+    background: linear-gradient(135deg, #f0f9ff, #e0e7ff);
+  }
+
+  .auth-card.logout {
+    background: #fff;
+    padding: 35px;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    text-align: center;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  h2 {
+    color: #1e3a8a;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: #475569;
+    margin-bottom: 25px;
+    font-size: 15px;
+  }
+
+  .btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  button.confirm {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+  }
+
+  button.confirm:hover {
+    background-color: #b91c1c;
+  }
+
+  a.cancel {
+    background-color: #e2e8f0;
+    color: #1e3a8a;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s;
+  }
+
+  a.cancel:hover {
+    background-color: #cbd5e1;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+{% endblock %}
